@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: bash syntax
-        run: bash -n install.sh doctor.sh drill.sh lane-claude.sh hooks/shadow-gate.sh mcp/wrapper.example.sh
+        run: bash -n install.sh doctor.sh drill.sh lane-claude.sh hooks/shadow-gate.sh mcp/wrapper.example.sh bench/swap-guard.sh
       - name: shellcheck
-        run: shellcheck -S warning install.sh doctor.sh drill.sh lane-claude.sh hooks/shadow-gate.sh mcp/wrapper.example.sh
+        run: shellcheck -S warning install.sh doctor.sh drill.sh lane-claude.sh hooks/shadow-gate.sh mcp/wrapper.example.sh bench/swap-guard.sh
       - name: python compiles
         run: python3 -m py_compile bench/*.py
       - name: no secrets sneak in

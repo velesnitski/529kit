@@ -131,7 +131,11 @@ KIT529_UNSLOTH_MODEL=unsloth/gemma-4-26B-A4B-it-GGUF KIT529_GGUF_VARIANT=UD-Q3_K
 KIT529_CTX=32768 KIT529_UNSLOTH_FLAGS="--speculative-type off" ./lane-claude.sh
 ```
 
-Its GGUF bundle ships a draft model and a vision projector that
+Since 2026-12-07 there is a second answer to "one resident model": Qwen4-35B-A3B on plain
+llama.cpp (`KIT529_ENGINE=llamacpp`), which also passes both harnesses and trades speed against
+swap differently. See `qwen4-one-model.md`.
+
+Gemma's GGUF bundle ships a draft model and a vision projector that
 llama.cpp loads by default; with a 64K context that put a 24 GB machine
 into swap at 1.2 tok/s. `--speculative-type off` and a 32K context bring
 it to about 40 tok/s decode, 100+ tok/s prefill.

@@ -37,6 +37,8 @@ hermes -z "your question" --in <dir> # one-shot
 | `lane-claude.sh` | Lane 2b in one command: local server up, key caught, Claude Code launched |
 | `docs/claude-code-local.md` | Lane 2b: keep using Claude Code itself, on a local model; Unsloth or Ollama |
 | `bench/l1bench.py` | Eight outage-grade tasks graded by code, for any OpenAI-compatible endpoint; run it per candidate model |
+| `docs/qwen4-one-model.md` | One resident model for both lanes on plain llama.cpp: scores, the speed-against-swap trade-off, three traps |
+| `bench/swap-guard.sh` | Stops a model server when swap grows past a limit (macOS); run it next to any unmeasured load |
 | `docs/decision-models.md` | Lane 3: local decision models (`/v1/systemone`), measured: where they pay and where they don't |
 | `bench/systemone_test.py`, `hooks/shadow-gate.sh` | The 25-case smoke test and the shadow gate from that doc |
 
@@ -56,6 +58,14 @@ Measured on the reference machine with `bench/l1bench.py` (2026-10-14): `gpt-oss
 with MCP tools (10/10 against gpt-oss's 0/10), so pick by lane, not by score:
 gpt-oss for Claude Code and direct questions, gemma for the Hermes lane. Details in
 `docs/claude-code-local.md`.
+
+**One model for both lanes (2026-12-07).** `Qwen4-35B-A3B` at 3-bit on plain llama.cpp is the first
+model we measured that passes every lane: 8/8 on the L1 bench, 7/10 strict on Claude Code
+extraction, 8/10 strict under Hermes. On 24 GB it has no setting that is both fast and gentle on
+memory: fully on the GPU it is the fastest of the three and costs 2 to 4 GB of swap; with part of
+its weights off the GPU, swap stays flat and it is two to four times slower than the two above. The
+reference machine now runs it alone, in the slower setting by default. Numbers, flags and what was
+not tested: `docs/qwen4-one-model.md`.
 
 ## The honest ceiling
 
@@ -98,7 +108,7 @@ Treat it as a **capable L1 operator, not a detective**. Scope your outage plans 
 
 **Why not just use a bigger model?** RAM math. The table above is what actually fits next to your browser and IDE.
 
-**Verified reference setup:** Ollama 0.32.x, Hermes 0.20.x, `gpt-oss:20b`, macOS (Apple Silicon, 24 GB). Linux should work; scripts print what they're doing so drift is debuggable.
+**Verified reference setup:** Ollama 0.32.x, Hermes 0.20.x, `gpt-oss:20b`, macOS (Apple Silicon, 24 GB). Linux should work; scripts print what they're doing so drift is debuggable. The one-model setup in `docs/qwen4-one-model.md` was verified on the same machine with llama.cpp build `b13045` and Hermes 0.20.x.
 
 ## License
 
